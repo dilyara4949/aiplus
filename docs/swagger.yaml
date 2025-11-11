@@ -1,0 +1,216 @@
+definitions:
+  model.CreateEmployeeRequest:
+    properties:
+      city:
+        example: Almaty
+        type: string
+      first_name:
+        example: Firstname
+        type: string
+      last_name:
+        example: Lastname
+        type: string
+      middle_name:
+        example: Middlename
+        type: string
+      phone:
+        example: +77007007070 or 87007007070
+        type: string
+    type: object
+  model.Employee:
+    properties:
+      city:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      last_name:
+        type: string
+      middle_name:
+        type: string
+      phone:
+        type: string
+    type: object
+  model.UpdateEmployeeRequest:
+    properties:
+      city:
+        example: Almaty
+        type: string
+      first_name:
+        example: Firstname
+        type: string
+      last_name:
+        example: Lastname
+        type: string
+      middle_name:
+        example: Middlename
+        type: string
+      phone:
+        example: +77007007070 or 87007007070
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /api/employees:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of employees
+      parameters:
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Number of items per page (default 30)
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Employee'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get list of employees
+      tags:
+      - employees
+    post:
+      consumes:
+      - application/json
+      description: Creates a new employee record in the database
+      parameters:
+      - description: Employee data
+        in: body
+        name: employee
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateEmployeeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Employee'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new employee
+      tags:
+      - employees
+  /api/employees/{employeeID}:
+    delete:
+      description: Deletes employee from the database by its UUID
+      parameters:
+      - description: employee UUID
+        in: path
+        name: employeeID
+        required: true
+        type: string
+      responses:
+        "200":
+          description: employee deleted successfully
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete employee by ID
+      tags:
+      - employees
+    get:
+      consumes:
+      - application/json
+      description: Get by id employee
+      parameters:
+      - description: Employees ID
+        in: path
+        name: employeeID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Employee'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get by id employee
+      tags:
+      - employees
+    put:
+      consumes:
+      - application/json
+      description: Update an existing employee by its ID
+      parameters:
+      - description: employee ID
+        in: path
+        name: employeeID
+        required: true
+        type: string
+      - description: Update Employee Request Body
+        in: body
+        name: requestBody
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateEmployeeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: employee updated successfully
+          schema:
+            $ref: '#/definitions/model.Employee'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Update employee
+      tags:
+      - employees
+swagger: "2.0"
