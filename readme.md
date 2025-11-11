@@ -1,4 +1,6 @@
  # Run project:
+ 
+Create .env file, just like .env.example, then run:
  ```
  docker-compose up
  ```
